@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Building2, 
-  FolderPlus, 
-  FileText, 
-  Percent, 
-  FileSpreadsheet, 
-  Search, 
-  RotateCcw, 
-  Save, 
-  XCircle, 
-  Folder, 
-  ChevronDown, 
+import {
+  Building2,
+  FolderPlus,
+  FileText,
+  Percent,
+  FileSpreadsheet,
+  Search,
+  RotateCcw,
+  Save,
+  XCircle,
+  Folder,
+  ChevronDown,
   ChevronUp,
   AlertCircle,
   User,
@@ -70,7 +70,7 @@ export interface ClientMasterData {
   agreementDate: string;
   contractDate: string;
   contractExpiredDate: string;
-  
+
   ownerInfo: ContactDetails;
   dealingOfficer: ContactDetails;
   accountsOfficer: ContactDetails;
@@ -125,7 +125,7 @@ export interface UnitMasterData {
   workStartDate: string;
   agrNo: string;
   agrDate: string;
-  agrExpDate: string; 
+  agrExpDate: string;
   contactName: string;
   designation: string;
   phoneField: string;
@@ -144,7 +144,7 @@ export interface UnitMasterData {
   salaryTransferredBy: string;
   remarkMis: string;
   isUniformFree: boolean;
-  clientServices: string[]; 
+  clientServices: string[];
   enclosure: string;
   currentStatus: 'Active' | 'Terminate';
   reason: string;
@@ -153,7 +153,7 @@ export interface UnitMasterData {
   isTenderUnit: boolean;
   executive: string;
   vendorCode: string;
-  
+
   accountsOfficer: ContactDetails;
   operationDept: ContactDetails;
   billTerms: UnitBillTerms;
@@ -198,14 +198,14 @@ export interface SalaryBreakupData {
   unit: string;
   shift: string;
   service: string;
-  nos: string; 
+  nos: string;
   monthDays: number;
   servicePrintName: string;
   remark: string;
   is2625Days: boolean;
   notAService: boolean;
-  
-  basic: number; 
+
+  basic: number;
   vda: BreakupRow;
   hra: BreakupRow;
   conveyance: BreakupRow;
@@ -229,14 +229,14 @@ export interface SalaryBreakupData {
   attendanceAward: BreakupRow;
   goodWorkAward: BreakupRow;
 
-  total: number; 
+  total: number;
   otHrsRate: number;
   otRate: number;
   weeklyOff: number;
   nightAllow: number;
-  cloAllow: number; 
-  cl1Allow: number; 
-  cl2Allow: number; 
+  cloAllow: number;
+  cl1Allow: number;
+  cl2Allow: number;
 
   lwf: boolean;
   pt: boolean;
@@ -262,7 +262,7 @@ export interface BillBreakupData {
   unit: string;
   shift: string;
   service: string;
-  nos: string; 
+  nos: string;
   monthDays: number;
   servicePrintName: string;
   remark: string;
@@ -299,8 +299,8 @@ export interface BillBreakupData {
   extra4hrs: BreakupRow;
   esiOnExtra4hrs: BreakupRow;
   serviceCharges: BreakupRow;
-  
-  total: number; 
+
+  total: number;
 
   epfPct: number;
   epfBasic: number;
@@ -404,7 +404,7 @@ const initialUnitMaster = (): UnitMasterData => ({
   workStartDate: new Date().toISOString().split('T')[0],
   agrNo: '',
   agrDate: '',
-  agrExpDate: '', 
+  agrExpDate: '',
   contactName: '',
   designation: '',
   phoneField: '',
@@ -496,7 +496,7 @@ const initialSalaryBreakup = (): SalaryBreakupData => ({
   remark: '',
   is2625Days: false,
   notAService: false,
-  
+
   basic: 0,
   vda: initialBreakupRow(),
   hra: initialBreakupRow(),
@@ -801,7 +801,7 @@ export function ClientMasterERP() {
   const [activeSection, setActiveSection] = useState('client-master');
   const [masterExpanded, setMasterExpanded] = useState(true);
   const [clientExpanded, setClientExpanded] = useState(true);
-  
+
   // Section States
   const [clientMaster, setClientMaster] = useState<ClientMasterData>(initialClientMaster());
   const [unitMaster, setUnitMaster] = useState<UnitMasterData>(initialUnitMaster());
@@ -865,7 +865,7 @@ export function ClientMasterERP() {
 
     const observerOptions = {
       root: null,
-      rootMargin: '-10% 0px -70% 0px', 
+      rootMargin: '-10% 0px -70% 0px',
       threshold: 0.05
     };
 
@@ -1250,7 +1250,7 @@ export function ClientMasterERP() {
       if (reportUnit.branch && !u.branch.toLowerCase().includes(reportUnit.branch.toLowerCase())) return false;
       if (reportUnit.fieldArea && !u.fieldArea.toLowerCase().includes(reportUnit.fieldArea.toLowerCase())) return false;
       if (reportUnit.client && !u.client.toLowerCase().includes(reportUnit.client.toLowerCase())) return false;
-      
+
       if (reportUnit.agreementDateEnabled) {
         if (reportUnit.agreementDateFrom && u.agrDate < reportUnit.agreementDateFrom) return false;
         if (reportUnit.agreementDateTo && u.agrDate > reportUnit.agreementDateTo) return false;
@@ -1298,14 +1298,13 @@ export function ClientMasterERP() {
     <div className="flex min-h-screen w-full bg-slate-50/50 text-slate-800 font-sans">
       {/* Toast Alert Banner */}
       {toast && (
-        <div 
-          className={`fixed top-6 right-6 text-white py-3.5 px-5 rounded-2xl shadow-xl shadow-slate-900/10 z-50 flex items-center gap-3 font-semibold text-xs border backdrop-blur-md animate-toast ${
-            toast.type === 'success' 
-              ? 'bg-emerald-600/90 border-emerald-500/30 text-emerald-50 shadow-emerald-500/10' 
-              : toast.type === 'error' 
-                ? 'bg-rose-600/90 border-rose-500/30 text-rose-50 shadow-rose-500/10' 
+        <div
+          className={`fixed top-6 right-6 text-white py-3.5 px-5 rounded-2xl shadow-xl shadow-slate-900/10 z-50 flex items-center gap-3 font-semibold text-xs border backdrop-blur-md animate-toast ${toast.type === 'success'
+              ? 'bg-emerald-600/90 border-emerald-500/30 text-emerald-50 shadow-emerald-500/10'
+              : toast.type === 'error'
+                ? 'bg-rose-600/90 border-rose-500/30 text-rose-50 shadow-rose-500/10'
                 : 'bg-blue-600/90 border-blue-500/30 text-blue-50 shadow-blue-500/10'
-          }`}
+            }`}
         >
           {toast.type === 'success' ? (
             <CheckCircle2 size={16} className="text-emerald-300 animate-pulse" />
@@ -1331,7 +1330,7 @@ export function ClientMasterERP() {
 
         <div className="flex-1 overflow-y-auto py-5 px-3 space-y-6">
           <div>
-            <div 
+            <div
               className="flex items-center justify-between px-3 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest cursor-pointer hover:text-slate-300 transition-colors"
               onClick={() => setMasterExpanded(!masterExpanded)}
             >
@@ -1341,7 +1340,7 @@ export function ClientMasterERP() {
 
             {masterExpanded && (
               <div className="mt-2 space-y-4">
-                <div 
+                <div
                   className="flex items-center justify-between pl-5 pr-3 py-1 text-[10px] font-bold text-slate-500 tracking-wider cursor-pointer hover:text-slate-300 transition-colors uppercase"
                   onClick={() => setClientExpanded(!clientExpanded)}
                 >
@@ -1362,11 +1361,10 @@ export function ClientMasterERP() {
                       <li key={link.id}>
                         <button
                           onClick={() => handleNavClick(link.id)}
-                          className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-                            activeSection === link.id 
-                              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 border-l-4 border-blue-400 scale-[1.02]' 
+                          className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer ${activeSection === link.id
+                              ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 border-l-4 border-blue-400 scale-[1.02]'
                               : 'text-slate-400 hover:bg-slate-900/60 hover:text-slate-100 hover:translate-x-0.5'
-                          }`}
+                            }`}
                         >
                           {link.icon}
                           {link.label}
@@ -1392,7 +1390,7 @@ export function ClientMasterERP() {
               ========================================== */}
           <section id="client-master" className="bg-white rounded-3xl border border-slate-200/50 shadow-md shadow-slate-100/30 p-8 hover:shadow-xl hover:shadow-slate-100/50 transition-all duration-300 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-1.5 h-full bg-blue-500"></div>
-            
+
             <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-100">
               <div>
                 <h2 className="font-display font-bold text-xl text-slate-900 tracking-tight flex items-center gap-2">
@@ -1404,22 +1402,22 @@ export function ClientMasterERP() {
 
             <form onSubmit={handleSaveClientMaster} className="space-y-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
+
                 {/* Left Form Grid */}
                 <div className="space-y-6">
                   <div className="flex gap-3 items-end bg-slate-50/70 p-4.5 rounded-2xl border border-slate-100 shadow-inner">
                     <div className="flex-grow flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><Search size={12} /> Search ClientCode</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200 shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200 shadow-sm w-full"
                         placeholder="Type Code (e.g. CLI1001)"
                         value={clientMaster.searchClientCode}
                         onChange={e => setClientMaster(prev => ({ ...prev, searchClientCode: e.target.value }))}
                       />
                     </div>
-                    <button 
-                      type="button" 
+                    <button
+                      type="button"
                       onClick={handleSearchClient}
                       className="bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-900 font-bold px-4 h-10 rounded-xl hover:shadow-lg hover:shadow-amber-400/20 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm shadow-amber-400/10"
                     >
@@ -1430,18 +1428,18 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">ClientCode (Auto)</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 outline-none cursor-not-allowed w-full shadow-inner" 
-                        value={clientMaster.clientCode} 
-                        readOnly 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 outline-none cursor-not-allowed w-full shadow-inner"
+                        value={clientMaster.clientCode}
+                        readOnly
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">OldClientCode</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200 shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200 shadow-sm w-full"
                         value={clientMaster.oldClientCode}
                         onChange={e => setClientMaster(prev => ({ ...prev, oldClientCode: e.target.value }))}
                       />
@@ -1452,9 +1450,9 @@ export function ClientMasterERP() {
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
                       Client Name <span className="text-rose-500">*</span>
                     </label>
-                    <input 
-                      type="text" 
-                      className="form-input-required h-10 text-xs rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none transition-all duration-200 w-full shadow-sm" 
+                    <input
+                      type="text"
+                      className="form-input-required h-10 text-xs rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none transition-all duration-200 w-full shadow-sm"
                       placeholder="e.g. Acme Industries Ltd"
                       value={clientMaster.clientName}
                       onChange={e => setClientMaster(prev => ({ ...prev, clientName: e.target.value }))}
@@ -1464,8 +1462,8 @@ export function ClientMasterERP() {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Office Address</label>
-                    <textarea 
-                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200 shadow-sm w-full" 
+                    <textarea
+                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-200 shadow-sm w-full"
                       placeholder="Corporate Head Office..."
                       value={clientMaster.address}
                       onChange={e => setClientMaster(prev => ({ ...prev, address: e.target.value }))}
@@ -1475,27 +1473,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Zone</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.zone}
                         onChange={e => setClientMaster(prev => ({ ...prev, zone: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Country</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.country}
                         onChange={e => setClientMaster(prev => ({ ...prev, country: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">State</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.state}
                         onChange={e => setClientMaster(prev => ({ ...prev, state: e.target.value }))}
                       />
@@ -1505,27 +1503,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">District</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.district}
                         onChange={e => setClientMaster(prev => ({ ...prev, district: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Branch</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.branch}
                         onChange={e => setClientMaster(prev => ({ ...prev, branch: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Area</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.area}
                         onChange={e => setClientMaster(prev => ({ ...prev, area: e.target.value }))}
                       />
@@ -1535,48 +1533,49 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-4 gap-3">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Pin</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.pin}
                         onChange={e => setClientMaster(prev => ({ ...prev, pin: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Phone</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.phone}
                         onChange={e => setClientMaster(prev => ({ ...prev, phone: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Fax</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.fax}
                         onChange={e => setClientMaster(prev => ({ ...prev, fax: e.target.value }))}
                       />
                     </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">E-Mail</label>
-                      <input 
-                        type="email" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
-                        value={clientMaster.email}
-                        onChange={e => setClientMaster(prev => ({ ...prev, email: e.target.value }))}
-                      />
-                    </div>
+
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">E-Mail</label>
+                    <input
+                      type="email"
+                      className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
+                      value={clientMaster.email}
+                      onChange={e => setClientMaster(prev => ({ ...prev, email: e.target.value }))}
+                    />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Website</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.web}
                         placeholder="www.company.com"
                         onChange={e => setClientMaster(prev => ({ ...prev, web: e.target.value }))}
@@ -1584,9 +1583,9 @@ export function ClientMasterERP() {
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Nature of Services</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.natureOfServices}
                         onChange={e => setClientMaster(prev => ({ ...prev, natureOfServices: e.target.value }))}
                       />
@@ -1598,8 +1597,8 @@ export function ClientMasterERP() {
                     <div className="flex gap-4 h-10 items-center">
                       {['Active', 'Terminate', 'Skip'].map(st => (
                         <label key={st} className="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-slate-650 select-none">
-                          <input 
-                            type="radio" 
+                          <input
+                            type="radio"
                             name="cStatus"
                             className="w-4 h-4 accent-blue-600 rounded-full"
                             checked={clientMaster.currentStatus === st}
@@ -1614,18 +1613,18 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Category</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.clientCategory}
                         onChange={e => setClientMaster(prev => ({ ...prev, clientCategory: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Vertical</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.clientVertical}
                         onChange={e => setClientMaster(prev => ({ ...prev, clientVertical: e.target.value }))}
                       />
@@ -1635,27 +1634,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Security Deposit</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.securityDepositAmount}
                         onChange={e => setClientMaster(prev => ({ ...prev, securityDepositAmount: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">FDR/BG Ref</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.fdrDdNoBgNoDate}
                         onChange={e => setClientMaster(prev => ({ ...prev, fdrDdNoBgNoDate: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Maturity Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.maturityDate}
                         onChange={e => setClientMaster(prev => ({ ...prev, maturityDate: e.target.value }))}
                       />
@@ -1665,29 +1664,29 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4 items-center">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Refund Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.refundDate}
                         onChange={e => setClientMaster(prev => ({ ...prev, refundDate: e.target.value }))}
                       />
                     </div>
                     <div className="pt-5 flex items-center h-10">
                       <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-blue-600 rounded-lg border-slate-350"
-                          checked={clientMaster.isCashVan} 
-                          onChange={e => setClientMaster(prev => ({ ...prev, isCashVan: e.target.checked }))} 
+                          checked={clientMaster.isCashVan}
+                          onChange={e => setClientMaster(prev => ({ ...prev, isCashVan: e.target.checked }))}
                         />
                         Is Cash Van
                       </label>
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Work Order No</label>
-                      <input 
-                        type="number" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="number"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.workOrderNo}
                         onChange={e => setClientMaster(prev => ({ ...prev, workOrderNo: e.target.value }))}
                       />
@@ -1697,27 +1696,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Work Order Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.workOrderDate}
                         onChange={e => setClientMaster(prev => ({ ...prev, workOrderDate: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Agreement No</label>
-                      <input 
-                        type="number" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="number"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.agreementNo}
                         onChange={e => setClientMaster(prev => ({ ...prev, agreementNo: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Agreement Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.agreementDate}
                         onChange={e => setClientMaster(prev => ({ ...prev, agreementDate: e.target.value }))}
                       />
@@ -1727,18 +1726,18 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Contract Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.contractDate}
                         onChange={e => setClientMaster(prev => ({ ...prev, contractDate: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Contract Expired Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all shadow-sm w-full"
                         value={clientMaster.contractExpiredDate}
                         onChange={e => setClientMaster(prev => ({ ...prev, contractExpiredDate: e.target.value }))}
                       />
@@ -1757,50 +1756,51 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Contact Name</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.ownerInfo.contactName}
                           onChange={e => handleContactChange('ownerInfo', 'contactName', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Designation</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.ownerInfo.designation}
                           onChange={e => handleContactChange('ownerInfo', 'designation', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Landline with Ext</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.ownerInfo.landlineWithExtn}
                           onChange={e => handleContactChange('ownerInfo', 'landlineWithExtn', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Mobile No</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.ownerInfo.mobileNo}
                           onChange={e => handleContactChange('ownerInfo', 'mobileNo', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5 col-span-2">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">E-Mail</label>
-                        <input 
-                          type="email" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="email"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.ownerInfo.email}
                           onChange={e => handleContactChange('ownerInfo', 'email', e.target.value)}
                         />
                       </div>
                     </div>
+
                   </div>
 
                   {/* Dealing Officer */}
@@ -1812,45 +1812,45 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Contact Name</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.dealingOfficer.contactName}
                           onChange={e => handleContactChange('dealingOfficer', 'contactName', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Designation</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.dealingOfficer.designation}
                           onChange={e => handleContactChange('dealingOfficer', 'designation', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Landline with Ext</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.dealingOfficer.landlineWithExtn}
                           onChange={e => handleContactChange('dealingOfficer', 'landlineWithExtn', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Mobile No</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.dealingOfficer.mobileNo}
                           onChange={e => handleContactChange('dealingOfficer', 'mobileNo', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5 col-span-2">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">E-Mail</label>
-                        <input 
-                          type="email" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="email"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.dealingOfficer.email}
                           onChange={e => handleContactChange('dealingOfficer', 'email', e.target.value)}
                         />
@@ -1867,45 +1867,45 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Contact Name</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.accountsOfficer.contactName}
                           onChange={e => handleContactChange('accountsOfficer', 'contactName', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Designation</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.accountsOfficer.designation}
                           onChange={e => handleContactChange('accountsOfficer', 'designation', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Landline with Ext</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.accountsOfficer.landlineWithExtn}
                           onChange={e => handleContactChange('accountsOfficer', 'landlineWithExtn', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Mobile No</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.accountsOfficer.mobileNo}
                           onChange={e => handleContactChange('accountsOfficer', 'mobileNo', e.target.value)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5 col-span-2">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">E-Mail</label>
-                        <input 
-                          type="email" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="email"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.accountsOfficer.email}
                           onChange={e => handleContactChange('accountsOfficer', 'email', e.target.value)}
                         />
@@ -1922,18 +1922,18 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">CRM Manager Name</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.crm.name}
                           onChange={e => setClientMaster(prev => ({ ...prev, crm: { ...prev.crm, name: e.target.value } }))}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Mobile No</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all w-full shadow-sm"
                           value={clientMaster.crm.mobileNo}
                           onChange={e => setClientMaster(prev => ({ ...prev, crm: { ...prev.crm, mobileNo: e.target.value } }))}
                         />
@@ -1979,9 +1979,9 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 bg-slate-50/70 p-5 rounded-2xl border border-slate-150 shadow-inner mb-8">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">Branch Filter</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                     value={unitMaster.branch}
                     placeholder="Enter branch name"
                     onChange={e => setUnitMaster(prev => ({ ...prev, branch: e.target.value }))}
@@ -1989,17 +1989,17 @@ export function ClientMasterERP() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1"><Search size={12} /> Search UnitCode</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                     value={unitMaster.searchUnitCode}
                     placeholder="e.g. UNT5001"
                     onChange={e => setUnitMaster(prev => ({ ...prev, searchUnitCode: e.target.value }))}
                   />
                 </div>
                 <div className="flex items-end">
-                  <button 
-                    type="button" 
+                  <button
+                    type="button"
                     onClick={handleSearchUnit}
                     className="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-900 font-bold px-4 h-10 rounded-xl hover:shadow-lg hover:shadow-amber-400/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-amber-400/10"
                   >
@@ -2009,26 +2009,26 @@ export function ClientMasterERP() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
+
                 {/* Left Side Fields */}
                 <div className="space-y-6">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Client</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.client}
                         onChange={e => setUnitMaster(prev => ({ ...prev, client: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">UnitCode (Auto)</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 cursor-not-allowed outline-none w-full shadow-inner" 
-                        value={unitMaster.unitCode} 
-                        readOnly 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 cursor-not-allowed outline-none w-full shadow-inner"
+                        value={unitMaster.unitCode}
+                        readOnly
                       />
                     </div>
                   </div>
@@ -2036,18 +2036,18 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Old UnitCode</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.oldUnitCode}
                         onChange={e => setUnitMaster(prev => ({ ...prev, oldUnitCode: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Unit Name (Shipped To)</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.unitName}
                         onChange={e => setUnitMaster(prev => ({ ...prev, unitName: e.target.value }))}
                       />
@@ -2057,9 +2057,9 @@ export function ClientMasterERP() {
                   <div className="flex gap-4 items-end">
                     <div className="flex-grow flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Print Name (Billed To)</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed"
                         disabled={!unitMaster.printNameEnabled}
                         value={unitMaster.printName}
                         onChange={e => setUnitMaster(prev => ({ ...prev, printName: e.target.value }))}
@@ -2067,11 +2067,11 @@ export function ClientMasterERP() {
                     </div>
                     <div className="pb-2.5 flex items-center h-10">
                       <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-indigo-600 rounded-lg border-slate-350"
-                          checked={unitMaster.printNameEnabled} 
-                          onChange={e => setUnitMaster(prev => ({ ...prev, printNameEnabled: e.target.checked }))} 
+                          checked={unitMaster.printNameEnabled}
+                          onChange={e => setUnitMaster(prev => ({ ...prev, printNameEnabled: e.target.checked }))}
                         />
                         Enable
                       </label>
@@ -2080,8 +2080,8 @@ export function ClientMasterERP() {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Address (Shipped To)</label>
-                    <textarea 
-                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                    <textarea
+                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                       value={unitMaster.addressShippedTo}
                       onChange={e => setUnitMaster(prev => ({ ...prev, addressShippedTo: e.target.value }))}
                     />
@@ -2089,8 +2089,8 @@ export function ClientMasterERP() {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Print Address (Billed To)</label>
-                    <textarea 
-                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                    <textarea
+                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                       value={unitMaster.printAddressBilledTo}
                       onChange={e => setUnitMaster(prev => ({ ...prev, printAddressBilledTo: e.target.value }))}
                     />
@@ -2099,27 +2099,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Country</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.country}
                         onChange={e => setUnitMaster(prev => ({ ...prev, country: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Billing To State</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.billingToState}
                         onChange={e => setUnitMaster(prev => ({ ...prev, billingToState: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">State</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.state}
                         onChange={e => setUnitMaster(prev => ({ ...prev, state: e.target.value }))}
                       />
@@ -2129,27 +2129,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Billing GSTIN</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.billingGstin}
                         onChange={e => setUnitMaster(prev => ({ ...prev, billingGstin: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">District</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.district}
                         onChange={e => setUnitMaster(prev => ({ ...prev, district: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Billing From State</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.billingFromState}
                         onChange={e => setUnitMaster(prev => ({ ...prev, billingFromState: e.target.value }))}
                       />
@@ -2159,27 +2159,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">GSTIN</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.gstin}
                         onChange={e => setUnitMaster(prev => ({ ...prev, gstin: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Place of Supply</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.placeOfSupply}
                         onChange={e => setUnitMaster(prev => ({ ...prev, placeOfSupply: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Branch</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.branchField}
                         onChange={e => setUnitMaster(prev => ({ ...prev, branchField: e.target.value }))}
                       />
@@ -2189,27 +2189,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Site At</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.siteAt}
                         onChange={e => setUnitMaster(prev => ({ ...prev, siteAt: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Field Area</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.fieldArea}
                         onChange={e => setUnitMaster(prev => ({ ...prev, fieldArea: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">PinCode</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.pinCode}
                         onChange={e => setUnitMaster(prev => ({ ...prev, pinCode: e.target.value }))}
                       />
@@ -2219,57 +2219,57 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Phone</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.phone}
                         onChange={e => setUnitMaster(prev => ({ ...prev, phone: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">FAX</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.fax}
                         onChange={e => setUnitMaster(prev => ({ ...prev, fax: e.target.value }))}
                       />
                     </div>
+                  </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Email</label>
-                      <input 
-                        type="email" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="email"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.email}
                         onChange={e => setUnitMaster(prev => ({ ...prev, email: e.target.value }))}
                       />
                     </div>
-                  </div>
 
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">No of Emp</label>
-                      <input 
-                        type="number" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="number"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.noOfEmp}
                         onChange={e => setUnitMaster(prev => ({ ...prev, noOfEmp: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Work order No</label>
-                      <input 
-                        type="number" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="number"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.workOrderNo}
                         onChange={e => setUnitMaster(prev => ({ ...prev, workOrderNo: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Work order Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.workOrderDate}
                         onChange={e => setUnitMaster(prev => ({ ...prev, workOrderDate: e.target.value }))}
                       />
@@ -2279,27 +2279,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Work Start Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.workStartDate}
                         onChange={e => setUnitMaster(prev => ({ ...prev, workStartDate: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Agr. No</label>
-                      <input 
-                        type="number" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="number"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.agrNo}
                         onChange={e => setUnitMaster(prev => ({ ...prev, agrNo: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Agr Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.agrDate}
                         onChange={e => setUnitMaster(prev => ({ ...prev, agrDate: e.target.value }))}
                       />
@@ -2311,9 +2311,9 @@ export function ClientMasterERP() {
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
                         Agr Exp Date <span className="text-rose-500">*</span>
                       </label>
-                      <input 
-                        type="date" 
-                        className="form-input-required h-10 text-xs rounded-xl px-3 text-slate-700 focus:outline-none transition-all duration-200 w-full shadow-sm" 
+                      <input
+                        type="date"
+                        className="form-input-required h-10 text-xs rounded-xl px-3 text-slate-700 focus:outline-none transition-all duration-200 w-full shadow-sm"
                         value={unitMaster.agrExpDate}
                         onChange={e => setUnitMaster(prev => ({ ...prev, agrExpDate: e.target.value }))}
                         required
@@ -2321,18 +2321,18 @@ export function ClientMasterERP() {
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Contact Name</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.contactName}
                         onChange={e => setUnitMaster(prev => ({ ...prev, contactName: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Designation</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.designation}
                         onChange={e => setUnitMaster(prev => ({ ...prev, designation: e.target.value }))}
                       />
@@ -2342,27 +2342,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Phone</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.phoneField}
                         onChange={e => setUnitMaster(prev => ({ ...prev, phoneField: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Email</label>
-                      <input 
-                        type="email" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="email"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.emailField}
                         onChange={e => setUnitMaster(prev => ({ ...prev, emailField: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Landline with Ext</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.landlineWithExtn}
                         onChange={e => setUnitMaster(prev => ({ ...prev, landlineWithExtn: e.target.value }))}
                       />
@@ -2372,27 +2372,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Opening (₹)</label>
-                      <input 
-                        type="number" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="number"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.opening}
                         onChange={e => setUnitMaster(prev => ({ ...prev, opening: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Zone</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.zone}
                         onChange={e => setUnitMaster(prev => ({ ...prev, zone: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Service Tax No</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.serviceTaxNo}
                         onChange={e => setUnitMaster(prev => ({ ...prev, serviceTaxNo: e.target.value }))}
                       />
@@ -2402,9 +2402,9 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">PAN Card No</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.panCardNo}
                         placeholder="ABCDE1234F"
                         onChange={e => setUnitMaster(prev => ({ ...prev, panCardNo: e.target.value }))}
@@ -2412,18 +2412,18 @@ export function ClientMasterERP() {
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Tin No</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.tinNo}
                         onChange={e => setUnitMaster(prev => ({ ...prev, tinNo: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Tan No</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.tanNo}
                         onChange={e => setUnitMaster(prev => ({ ...prev, tanNo: e.target.value }))}
                       />
@@ -2433,27 +2433,27 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">ROC</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.roc}
                         onChange={e => setUnitMaster(prev => ({ ...prev, roc: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Wages Revision</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.wagesRevision}
                         onChange={e => setUnitMaster(prev => ({ ...prev, wagesRevision: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Renewal Letter Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.renewalLetterSendDate}
                         onChange={e => setUnitMaster(prev => ({ ...prev, renewalLetterSendDate: e.target.value }))}
                       />
@@ -2463,18 +2463,18 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Controller</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.controller}
                         onChange={e => setUnitMaster(prev => ({ ...prev, controller: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Salary Transferred By</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.salaryTransferredBy}
                         onChange={e => setUnitMaster(prev => ({ ...prev, salaryTransferredBy: e.target.value }))}
                       />
@@ -2483,8 +2483,8 @@ export function ClientMasterERP() {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Remark (MIS)</label>
-                    <textarea 
-                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                    <textarea
+                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                       placeholder="Internal MIS notes..."
                       value={unitMaster.remarkMis}
                       onChange={e => setUnitMaster(prev => ({ ...prev, remarkMis: e.target.value }))}
@@ -2494,11 +2494,11 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="pt-2 flex items-center h-10">
                       <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-indigo-600 rounded-lg border-slate-350"
-                          checked={unitMaster.isUniformFree} 
-                          onChange={e => setUnitMaster(prev => ({ ...prev, isUniformFree: e.target.checked }))} 
+                          checked={unitMaster.isUniformFree}
+                          onChange={e => setUnitMaster(prev => ({ ...prev, isUniformFree: e.target.checked }))}
                         />
                         Is Uniform Free
                       </label>
@@ -2508,7 +2508,7 @@ export function ClientMasterERP() {
                       <div className="flex flex-col gap-2 mt-1">
                         {['Housekeeping Service', 'Manpower Service', 'Security Services'].map(serv => (
                           <label key={serv} className="inline-flex items-center gap-2.5 cursor-pointer text-xs text-slate-650 select-none">
-                            <input 
+                            <input
                               type="checkbox"
                               className="w-4.5 h-4.5 accent-indigo-600 rounded-lg border-slate-350"
                               checked={unitMaster.clientServices.includes(serv)}
@@ -2532,8 +2532,8 @@ export function ClientMasterERP() {
 
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Enclosures</label>
-                    <textarea 
-                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                    <textarea
+                      className="min-h-[80px] py-2.5 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                       placeholder="Mention documents enclosed..."
                       value={unitMaster.enclosure}
                       onChange={e => setUnitMaster(prev => ({ ...prev, enclosure: e.target.value }))}
@@ -2546,8 +2546,8 @@ export function ClientMasterERP() {
                       <div className="flex gap-4 h-10 items-center">
                         {['Active', 'Terminate'].map(st => (
                           <label key={st} className="inline-flex items-center gap-1.5 cursor-pointer text-xs font-semibold text-slate-705 select-none">
-                            <input 
-                              type="radio" 
+                            <input
+                              type="radio"
                               name="uStatus"
                               className="w-4 h-4 accent-indigo-600 rounded-full"
                               checked={unitMaster.currentStatus === st}
@@ -2560,9 +2560,9 @@ export function ClientMasterERP() {
                     </div>
                     <div className="flex flex-col gap-1.5 col-span-2">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Reason</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.reason}
                         placeholder="Status Reason"
                         onChange={e => setUnitMaster(prev => ({ ...prev, reason: e.target.value }))}
@@ -2573,31 +2573,31 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-3 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Completion Date</label>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.workCompletionDate}
                         onChange={e => setUnitMaster(prev => ({ ...prev, workCompletionDate: e.target.value }))}
                       />
                     </div>
                     <div className="pt-5 flex items-center h-10">
                       <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-indigo-600 rounded-lg border-slate-350"
-                          checked={unitMaster.isEventUnit} 
-                          onChange={e => setUnitMaster(prev => ({ ...prev, isEventUnit: e.target.checked }))} 
+                          checked={unitMaster.isEventUnit}
+                          onChange={e => setUnitMaster(prev => ({ ...prev, isEventUnit: e.target.checked }))}
                         />
                         Is Event Unit
                       </label>
                     </div>
                     <div className="pt-5 flex items-center h-10">
                       <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-indigo-600 rounded-lg border-slate-350"
-                          checked={unitMaster.isTenderUnit} 
-                          onChange={e => setUnitMaster(prev => ({ ...prev, isTenderUnit: e.target.checked }))} 
+                          checked={unitMaster.isTenderUnit}
+                          onChange={e => setUnitMaster(prev => ({ ...prev, isTenderUnit: e.target.checked }))}
                         />
                         Is Tender Unit
                       </label>
@@ -2607,18 +2607,18 @@ export function ClientMasterERP() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Executive</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.executive}
                         onChange={e => setUnitMaster(prev => ({ ...prev, executive: e.target.value }))}
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Vendor Code</label>
-                      <input 
-                        type="text" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="text"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-sm w-full"
                         value={unitMaster.vendorCode}
                         onChange={e => setUnitMaster(prev => ({ ...prev, vendorCode: e.target.value }))}
                       />
@@ -2637,45 +2637,45 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Contact Name</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.accountsOfficer.contactName}
                           onChange={e => handleContactChange('accountsOfficer', 'contactName', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Designation</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.accountsOfficer.designation}
                           onChange={e => handleContactChange('accountsOfficer', 'designation', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Landline with Ext</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.accountsOfficer.landlineWithExtn}
                           onChange={e => handleContactChange('accountsOfficer', 'landlineWithExtn', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Mobile No</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.accountsOfficer.mobileNo}
                           onChange={e => handleContactChange('accountsOfficer', 'mobileNo', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5 col-span-2">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">E-Mail</label>
-                        <input 
-                          type="email" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="email"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.accountsOfficer.email}
                           onChange={e => handleContactChange('accountsOfficer', 'email', e.target.value, true)}
                         />
@@ -2692,45 +2692,45 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Contact Name</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.operationDept.contactName}
                           onChange={e => handleContactChange('operationDept', 'contactName', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Designation</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.operationDept.designation}
                           onChange={e => handleContactChange('operationDept', 'designation', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Landline with Ext</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.operationDept.landlineWithExtn}
                           onChange={e => handleContactChange('operationDept', 'landlineWithExtn', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Mobile No</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.operationDept.mobileNo}
                           onChange={e => handleContactChange('operationDept', 'mobileNo', e.target.value, true)}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5 col-span-2">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">E-Mail</label>
-                        <input 
-                          type="email" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="email"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.operationDept.email}
                           onChange={e => handleContactChange('operationDept', 'email', e.target.value, true)}
                         />
@@ -2748,25 +2748,25 @@ export function ClientMasterERP() {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
                           <label className="text-[10px] font-bold text-slate-500 uppercase">Bill Type</label>
-                          <input 
-                            type="text" 
-                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                          <input
+                            type="text"
+                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                             value={unitMaster.billTerms.billType}
-                            onChange={e => setUnitMaster(prev => ({ 
-                              ...prev, 
-                              billTerms: { ...prev.billTerms, billType: e.target.value } 
+                            onChange={e => setUnitMaster(prev => ({
+                              ...prev,
+                              billTerms: { ...prev.billTerms, billType: e.target.value }
                             }))}
                           />
                         </div>
                         <div className="flex flex-col gap-1.5">
                           <label className="text-[10px] font-bold text-slate-500 uppercase">Bill Generate Type</label>
-                          <input 
-                            type="text" 
-                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                          <input
+                            type="text"
+                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                             value={unitMaster.billTerms.billGenerateType}
-                            onChange={e => setUnitMaster(prev => ({ 
-                              ...prev, 
-                              billTerms: { ...prev.billTerms, billGenerateType: e.target.value } 
+                            onChange={e => setUnitMaster(prev => ({
+                              ...prev,
+                              billTerms: { ...prev.billTerms, billGenerateType: e.target.value }
                             }))}
                           />
                         </div>
@@ -2775,25 +2775,25 @@ export function ClientMasterERP() {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
                           <label className="text-[10px] font-bold text-slate-500 uppercase">Print Format</label>
-                          <input 
-                            type="text" 
-                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                          <input
+                            type="text"
+                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                             value={unitMaster.billTerms.printFormat}
-                            onChange={e => setUnitMaster(prev => ({ 
-                              ...prev, 
-                              billTerms: { ...prev.billTerms, printFormat: e.target.value } 
+                            onChange={e => setUnitMaster(prev => ({
+                              ...prev,
+                              billTerms: { ...prev.billTerms, printFormat: e.target.value }
                             }))}
                           />
                         </div>
                         <div className="flex flex-col gap-1.5">
                           <label className="text-[10px] font-bold text-slate-500 uppercase">Bank</label>
-                          <input 
-                            type="text" 
-                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                          <input
+                            type="text"
+                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                             value={unitMaster.billTerms.bank}
-                            onChange={e => setUnitMaster(prev => ({ 
-                              ...prev, 
-                              billTerms: { ...prev.billTerms, bank: e.target.value } 
+                            onChange={e => setUnitMaster(prev => ({
+                              ...prev,
+                              billTerms: { ...prev.billTerms, bank: e.target.value }
                             }))}
                           />
                         </div>
@@ -2809,7 +2809,7 @@ export function ClientMasterERP() {
                           { label: 'Billing In Decimal', key: 'isBillingInDecimal' }
                         ].map(item => (
                           <label key={item.key} className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-650 select-none">
-                            <input 
+                            <input
                               type="checkbox"
                               className="w-4 h-4 accent-indigo-650 rounded-md"
                               checked={(unitMaster.billTerms as any)[item.key]}
@@ -2825,14 +2825,14 @@ export function ClientMasterERP() {
 
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase">Contract Period Shown</label>
-                        <input 
-                          type="text" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                        <input
+                          type="text"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                           value={unitMaster.billTerms.contractPeriodShown}
                           placeholder="e.g. Contract active span details"
-                          onChange={e => setUnitMaster(prev => ({ 
-                            ...prev, 
-                            billTerms: { ...prev.billTerms, contractPeriodShown: e.target.value } 
+                          onChange={e => setUnitMaster(prev => ({
+                            ...prev,
+                            billTerms: { ...prev.billTerms, contractPeriodShown: e.target.value }
                           }))}
                         />
                       </div>
@@ -2840,25 +2840,25 @@ export function ClientMasterERP() {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
                           <label className="text-[10px] font-bold text-slate-500 uppercase">PF Code</label>
-                          <input 
-                            type="text" 
-                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                          <input
+                            type="text"
+                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                             value={unitMaster.billTerms.pfCode}
-                            onChange={e => setUnitMaster(prev => ({ 
-                              ...prev, 
-                              billTerms: { ...prev.billTerms, pfCode: e.target.value } 
+                            onChange={e => setUnitMaster(prev => ({
+                              ...prev,
+                              billTerms: { ...prev.billTerms, pfCode: e.target.value }
                             }))}
                           />
                         </div>
                         <div className="flex flex-col gap-1.5">
                           <label className="text-[10px] font-bold text-slate-500 uppercase">ESIC Code</label>
-                          <input 
-                            type="text" 
-                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm" 
+                          <input
+                            type="text"
+                            className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all w-full shadow-sm"
                             value={unitMaster.billTerms.esicCode}
-                            onChange={e => setUnitMaster(prev => ({ 
-                              ...prev, 
-                              billTerms: { ...prev.billTerms, esicCode: e.target.value } 
+                            onChange={e => setUnitMaster(prev => ({
+                              ...prev,
+                              billTerms: { ...prev.billTerms, esicCode: e.target.value }
                             }))}
                           />
                         </div>
@@ -2903,36 +2903,36 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Country</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full"
                     value={reportClient.country}
                     onChange={e => setReportClient(prev => ({ ...prev, country: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">State</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full"
                     value={reportClient.state}
                     onChange={e => setReportClient(prev => ({ ...prev, state: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">District</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full"
                     value={reportClient.district}
                     onChange={e => setReportClient(prev => ({ ...prev, district: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Branch</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full"
                     value={reportClient.branch}
                     onChange={e => setReportClient(prev => ({ ...prev, branch: e.target.value }))}
                   />
@@ -2942,27 +2942,27 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Field Area</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full"
                     value={reportClient.fieldArea}
                     onChange={e => setReportClient(prev => ({ ...prev, fieldArea: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Client Category</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full"
                     value={reportClient.clientCategory}
                     onChange={e => setReportClient(prev => ({ ...prev, clientCategory: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Client Vertical</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all shadow-sm w-full"
                     value={reportClient.clientVertical}
                     onChange={e => setReportClient(prev => ({ ...prev, clientVertical: e.target.value }))}
                   />
@@ -3008,11 +3008,10 @@ export function ClientMasterERP() {
                             <td className="p-4 text-slate-600">{client.state || '—'}</td>
                             <td className="p-4 text-slate-500">{client.natureOfServices || '—'}</td>
                             <td className="p-4 pr-6">
-                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border ${
-                                client.currentStatus === 'Active' 
-                                  ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' 
+                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border ${client.currentStatus === 'Active'
+                                  ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20'
                                   : 'bg-rose-500/10 text-rose-600 border-rose-500/20'
-                              }`}>
+                                }`}>
                                 {client.currentStatus}
                               </span>
                             </td>
@@ -3049,36 +3048,36 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Country</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.country}
                     onChange={e => setReportUnit(prev => ({ ...prev, country: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">State</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.state}
                     onChange={e => setReportUnit(prev => ({ ...prev, state: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">District</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.district}
                     onChange={e => setReportUnit(prev => ({ ...prev, district: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Branch</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.branch}
                     onChange={e => setReportUnit(prev => ({ ...prev, branch: e.target.value }))}
                   />
@@ -3088,18 +3087,18 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Field Area</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.fieldArea}
                     onChange={e => setReportUnit(prev => ({ ...prev, fieldArea: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Client Name</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.client}
                     onChange={e => setReportUnit(prev => ({ ...prev, client: e.target.value }))}
                   />
@@ -3110,20 +3109,20 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50/45 p-6 rounded-2xl border border-slate-200/80 shadow-inner">
                 <div className="space-y-4">
                   <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-slate-750 select-none">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       className="w-4.5 h-4.5 accent-teal-600 rounded-lg border-slate-350"
-                      checked={reportUnit.agreementDateEnabled} 
-                      onChange={e => setReportUnit(prev => ({ ...prev, agreementDateEnabled: e.target.checked }))} 
+                      checked={reportUnit.agreementDateEnabled}
+                      onChange={e => setReportUnit(prev => ({ ...prev, agreementDateEnabled: e.target.checked }))}
                     />
                     Filter by Agreement Date
                   </label>
                   <div className={`grid grid-cols-2 gap-4 transition-opacity duration-200 ${reportUnit.agreementDateEnabled ? 'opacity-100' : 'opacity-40'}`}>
                     <div className="flex flex-col gap-1.5">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">From</span>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full"
                         disabled={!reportUnit.agreementDateEnabled}
                         value={reportUnit.agreementDateFrom}
                         onChange={e => setReportUnit(prev => ({ ...prev, agreementDateFrom: e.target.value }))}
@@ -3131,9 +3130,9 @@ export function ClientMasterERP() {
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">To</span>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full"
                         disabled={!reportUnit.agreementDateEnabled}
                         value={reportUnit.agreementDateTo}
                         onChange={e => setReportUnit(prev => ({ ...prev, agreementDateTo: e.target.value }))}
@@ -3144,20 +3143,20 @@ export function ClientMasterERP() {
 
                 <div className="space-y-4">
                   <label className="inline-flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-slate-750 select-none">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       className="w-4.5 h-4.5 accent-teal-600 rounded-lg border-slate-350"
-                      checked={reportUnit.agreementExpiryDateEnabled} 
-                      onChange={e => setReportUnit(prev => ({ ...prev, agreementExpiryDateEnabled: e.target.checked }))} 
+                      checked={reportUnit.agreementExpiryDateEnabled}
+                      onChange={e => setReportUnit(prev => ({ ...prev, agreementExpiryDateEnabled: e.target.checked }))}
                     />
                     Filter by Agreement Expiry
                   </label>
                   <div className={`grid grid-cols-2 gap-4 transition-opacity duration-200 ${reportUnit.agreementExpiryDateEnabled ? 'opacity-100' : 'opacity-40'}`}>
                     <div className="flex flex-col gap-1.5">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">From</span>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full"
                         disabled={!reportUnit.agreementExpiryDateEnabled}
                         value={reportUnit.agreementExpiryDateFrom}
                         onChange={e => setReportUnit(prev => ({ ...prev, agreementExpiryDateFrom: e.target.value }))}
@@ -3165,9 +3164,9 @@ export function ClientMasterERP() {
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">To</span>
-                      <input 
-                        type="date" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full" 
+                      <input
+                        type="date"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm w-full"
                         disabled={!reportUnit.agreementExpiryDateEnabled}
                         value={reportUnit.agreementExpiryDateTo}
                         onChange={e => setReportUnit(prev => ({ ...prev, agreementExpiryDateTo: e.target.value }))}
@@ -3180,27 +3179,27 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Insert Date From</label>
-                  <input 
-                    type="date" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="date"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.insertDateFrom}
                     onChange={e => setReportUnit(prev => ({ ...prev, insertDateFrom: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Insert Date To</label>
-                  <input 
-                    type="date" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="date"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.insertDateTo}
                     onChange={e => setReportUnit(prev => ({ ...prev, insertDateTo: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Status Filter</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-750 focus:outline-none focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 transition-all shadow-sm w-full"
                     value={reportUnit.status}
                     placeholder="e.g. Unhide / Active"
                     onChange={e => setReportUnit(prev => ({ ...prev, status: e.target.value }))}
@@ -3249,11 +3248,10 @@ export function ClientMasterERP() {
                             <td className="p-4 text-slate-600 font-medium">{unit.noOfEmp || '0'}</td>
                             <td className="p-4 text-slate-500">{unit.agrExpDate}</td>
                             <td className="p-4 pr-6">
-                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border ${
-                                unit.currentStatus === 'Active' 
-                                  ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' 
+                              <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border ${unit.currentStatus === 'Active'
+                                  ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20'
                                   : 'bg-rose-500/10 text-rose-600 border-rose-500/20'
-                              }`}>
+                                }`}>
                                 {unit.currentStatus}
                               </span>
                             </td>
@@ -3290,36 +3288,36 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Branch</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.branch}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, branch: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Client</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.client}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, client: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Unit</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.unit}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, unit: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Shift</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.shift}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, shift: e.target.value }))}
                   />
@@ -3329,9 +3327,9 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Service</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.service}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, service: e.target.value }))}
                   />
@@ -3340,9 +3338,9 @@ export function ClientMasterERP() {
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
                     Nos <span className="text-rose-500">*</span>
                   </label>
-                  <input 
-                    type="text" 
-                    className="form-input-required h-10 text-xs rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none transition-all duration-200 w-full shadow-sm" 
+                  <input
+                    type="text"
+                    className="form-input-required h-10 text-xs rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none transition-all duration-200 w-full shadow-sm"
                     placeholder="e.g. 15 Guard Staff"
                     value={salaryBreakup.nos}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, nos: e.target.value }))}
@@ -3351,18 +3349,18 @@ export function ClientMasterERP() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Month Days</label>
-                  <input 
-                    type="number" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="number"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.monthDays}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, monthDays: Number(e.target.value) }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Service Print Name</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.servicePrintName}
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, servicePrintName: e.target.value }))}
                   />
@@ -3372,9 +3370,9 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Remarks</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                     value={salaryBreakup.remark}
                     placeholder="Salary calculation note"
                     onChange={e => setSalaryBreakup(prev => ({ ...prev, remark: e.target.value }))}
@@ -3382,20 +3380,20 @@ export function ClientMasterERP() {
                 </div>
                 <div className="flex gap-6 h-10 items-center pl-2 pt-2">
                   <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-705 select-none">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       className="w-4.5 h-4.5 accent-amber-500 rounded-lg border-slate-350"
-                      checked={salaryBreakup.is2625Days} 
-                      onChange={e => setSalaryBreakup(prev => ({ ...prev, is2625Days: e.target.checked }))} 
+                      checked={salaryBreakup.is2625Days}
+                      onChange={e => setSalaryBreakup(prev => ({ ...prev, is2625Days: e.target.checked }))}
                     />
                     26-25 Days Cycle
                   </label>
                   <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-705 select-none">
-                    <input 
-                      type="checkbox" 
+                    <input
+                      type="checkbox"
                       className="w-4.5 h-4.5 accent-amber-500 rounded-lg border-slate-350"
-                      checked={salaryBreakup.notAService} 
-                      onChange={e => setSalaryBreakup(prev => ({ ...prev, notAService: e.target.checked }))} 
+                      checked={salaryBreakup.notAService}
+                      onChange={e => setSalaryBreakup(prev => ({ ...prev, notAService: e.target.checked }))}
                     />
                     Not A Service
                   </label>
@@ -3404,7 +3402,7 @@ export function ClientMasterERP() {
 
               {/* Two Column Breakup Grid */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
+
                 {/* Left: BreakUp table */}
                 <div className="border border-slate-200/80 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col">
                   <div className="bg-gradient-to-r from-amber-500 to-amber-600 text-white text-[11px] font-bold px-5 py-3.5 tracking-wider uppercase flex justify-between shadow-sm">
@@ -3413,13 +3411,13 @@ export function ClientMasterERP() {
                   </div>
 
                   <div className="divide-y divide-slate-100 max-h-[640px] overflow-y-auto">
-                    
+
                     {/* Basic Row */}
                     <div className="grid grid-cols-[2fr_1.33fr] gap-3 items-center py-2.5 px-5 odd:bg-slate-50/45">
                       <div className="text-xs font-bold text-slate-800">Basic Salary</div>
                       <div>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           className="h-8 text-xs border border-slate-200 rounded-lg px-3 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 text-right w-full shadow-sm transition-all"
                           value={salaryBreakup.basic}
                           onChange={e => setSalaryBreakup(prev => ({ ...prev, basic: Number(e.target.value) }))}
@@ -3458,7 +3456,7 @@ export function ClientMasterERP() {
                         <div className="grid grid-cols-[2fr_1fr_1fr] gap-3 items-center py-2 px-4 odd:bg-slate-50/45 hover:bg-slate-100/30 transition-colors" key={row.key}>
                           <div className="text-xs font-semibold text-slate-700">{row.label}</div>
                           <div className="flex justify-center">
-                            <select 
+                            <select
                               className="h-8 text-xs border border-slate-200 rounded-lg px-2.5 bg-white text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 w-24 shadow-sm transition-all"
                               value={rowObj.type}
                               onChange={e => setSalaryBreakup(prev => ({
@@ -3472,8 +3470,8 @@ export function ClientMasterERP() {
                             </select>
                           </div>
                           <div>
-                            <input 
-                              type="number" 
+                            <input
+                              type="number"
                               className="h-8 text-xs border border-slate-200 rounded-lg px-3 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 text-right w-full shadow-sm transition-all"
                               value={rowObj.value}
                               onChange={e => setSalaryBreakup(prev => ({
@@ -3505,8 +3503,8 @@ export function ClientMasterERP() {
                     ].map(row => (
                       <div className="grid grid-cols-[2fr_1.33fr] gap-3 items-center" key={row.key}>
                         <div className="text-xs font-semibold text-slate-650">{row.label}</div>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           className="h-8 text-xs border border-slate-200 rounded-lg px-3 focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 text-right w-full bg-white shadow-sm transition-all"
                           value={(salaryBreakup as any)[row.key]}
                           onChange={e => setSalaryBreakup(prev => ({ ...prev, [row.key]: Number(e.target.value) }))}
@@ -3533,8 +3531,8 @@ export function ClientMasterERP() {
                       { label: 'PF On OT', key: 'pfOnOt' }
                     ].map(item => (
                       <label key={item.key} className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-amber-500 rounded-lg border-slate-350"
                           checked={(salaryBreakup as any)[item.key]}
                           onChange={e => setSalaryBreakup(prev => ({ ...prev, [item.key]: e.target.checked }))}
@@ -3547,9 +3545,9 @@ export function ClientMasterERP() {
                   <div className="space-y-4">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Admin Charges</label>
-                      <input 
-                        type="number" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                      <input
+                        type="number"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                         value={salaryBreakup.adminCharges}
                         onChange={e => setSalaryBreakup(prev => ({ ...prev, adminCharges: Number(e.target.value) }))}
                       />
@@ -3558,20 +3556,20 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">PF %</label>
-                        <input 
-                          type="number" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                        <input
+                          type="number"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                           value={salaryBreakup.pfPct}
                           onChange={e => setSalaryBreakup(prev => ({ ...prev, pfPct: Number(e.target.value) }))}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">PF Amount (Auto)</label>
-                        <input 
-                          type="number" 
-                          className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 outline-none cursor-not-allowed w-full shadow-inner" 
+                        <input
+                          type="number"
+                          className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 outline-none cursor-not-allowed w-full shadow-inner"
                           value={salaryBreakup.pfAmount}
-                          readOnly 
+                          readOnly
                         />
                       </div>
                     </div>
@@ -3579,30 +3577,30 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">ESIC %</label>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           step="0.01"
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full" 
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full"
                           value={salaryBreakup.esicPct}
                           onChange={e => setSalaryBreakup(prev => ({ ...prev, esicPct: Number(e.target.value) }))}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">ESIC Amount (Auto)</label>
-                        <input 
-                          type="number" 
-                          className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 outline-none cursor-not-allowed w-full shadow-inner" 
+                        <input
+                          type="number"
+                          className="h-10 text-xs bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 text-slate-500 outline-none cursor-not-allowed w-full shadow-inner"
                           value={salaryBreakup.esicAmount}
-                          readOnly 
+                          readOnly
                         />
                       </div>
                     </div>
 
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Upload Costing Sheet</label>
-                      <input 
-                        type="file" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full py-2" 
+                      <input
+                        type="file"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 transition-all shadow-sm w-full py-2"
                         onChange={e => setSalaryBreakup(prev => ({ ...prev, document: e.target.files?.[0]?.name || '' }))}
                       />
                       {salaryBreakup.document && (
@@ -3648,36 +3646,36 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Country</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.country}
                     onChange={e => setBillBreakup(prev => ({ ...prev, country: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">State</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.state}
                     onChange={e => setBillBreakup(prev => ({ ...prev, state: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">District</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.district}
                     onChange={e => setBillBreakup(prev => ({ ...prev, district: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Branch</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.branch}
                     onChange={e => setBillBreakup(prev => ({ ...prev, branch: e.target.value }))}
                   />
@@ -3687,36 +3685,36 @@ export function ClientMasterERP() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Client</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.client}
                     onChange={e => setBillBreakup(prev => ({ ...prev, client: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Unit</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.unit}
                     onChange={e => setBillBreakup(prev => ({ ...prev, unit: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Shift</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.shift}
                     onChange={e => setBillBreakup(prev => ({ ...prev, shift: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Service</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.service}
                     onChange={e => setBillBreakup(prev => ({ ...prev, service: e.target.value }))}
                   />
@@ -3728,9 +3726,9 @@ export function ClientMasterERP() {
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
                     Nos <span className="text-rose-500">*</span>
                   </label>
-                  <input 
-                    type="text" 
-                    className="form-input-required h-10 text-xs rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none transition-all duration-200 w-full shadow-sm" 
+                  <input
+                    type="text"
+                    className="form-input-required h-10 text-xs rounded-xl px-3.5 text-slate-700 placeholder:text-slate-400 focus:outline-none transition-all duration-200 w-full shadow-sm"
                     placeholder="Nos of workers"
                     value={billBreakup.nos}
                     onChange={e => setBillBreakup(prev => ({ ...prev, nos: e.target.value }))}
@@ -3739,27 +3737,27 @@ export function ClientMasterERP() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Month Days</label>
-                  <input 
-                    type="number" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="number"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.monthDays}
                     onChange={e => setBillBreakup(prev => ({ ...prev, monthDays: Number(e.target.value) }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Service Print Name</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.servicePrintName}
                     onChange={e => setBillBreakup(prev => ({ ...prev, servicePrintName: e.target.value }))}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Remark</label>
-                  <input 
-                    type="text" 
-                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                  <input
+                    type="text"
+                    className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                     value={billBreakup.remark}
                     onChange={e => setBillBreakup(prev => ({ ...prev, remark: e.target.value }))}
                   />
@@ -3768,11 +3766,11 @@ export function ClientMasterERP() {
 
               <div className="pl-1.5 mb-2">
                 <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-705 select-none">
-                  <input 
-                    type="checkbox" 
+                  <input
+                    type="checkbox"
                     className="w-4.5 h-4.5 accent-purple-500 rounded-lg border-slate-350"
-                    checked={billBreakup.notAService} 
-                    onChange={e => setBillBreakup(prev => ({ ...prev, notAService: e.target.checked }))} 
+                    checked={billBreakup.notAService}
+                    onChange={e => setBillBreakup(prev => ({ ...prev, notAService: e.target.checked }))}
                   />
                   Not A Service
                 </label>
@@ -3780,7 +3778,7 @@ export function ClientMasterERP() {
 
               {/* Two column layout */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
+
                 {/* Left Breakup */}
                 <div className="border border-slate-200/80 rounded-2xl overflow-hidden bg-white shadow-sm flex flex-col">
                   <div className="bg-gradient-to-r from-purple-500 to-purple-600 text-white text-[11px] font-bold px-5 py-3.5 tracking-wider uppercase flex justify-between shadow-sm">
@@ -3789,22 +3787,22 @@ export function ClientMasterERP() {
                   </div>
 
                   <div className="divide-y divide-slate-100 max-h-[640px] overflow-y-auto">
-                    
+
                     {/* Basic Row */}
                     <div className="grid grid-cols-[2fr_1.33fr] gap-3 items-center py-2.5 px-5 odd:bg-slate-50/45">
                       <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
                         <span className="text-[10px] text-slate-400 font-mono">SrNo.</span>
-                        <input 
-                          type="number" 
-                          className="w-12 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none" 
-                          value={billBreakup.srNo} 
+                        <input
+                          type="number"
+                          className="w-12 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none"
+                          value={billBreakup.srNo}
                           onChange={e => setBillBreakup(prev => ({ ...prev, srNo: Number(e.target.value) }))}
                         />
                         <span>Basic billing rate</span>
                       </div>
                       <div>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           className="h-8 text-xs border border-slate-200 rounded-lg px-3 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 text-right w-full shadow-sm transition-all"
                           value={billBreakup.basic}
                           onChange={e => setBillBreakup(prev => ({ ...prev, basic: Number(e.target.value) }))}
@@ -3849,7 +3847,7 @@ export function ClientMasterERP() {
                         <div className="grid grid-cols-[2fr_1fr_1fr] gap-3 items-center py-2 px-4 odd:bg-slate-50/45 hover:bg-slate-100/30 transition-colors" key={row.key}>
                           <div className="text-xs font-semibold text-slate-700">{row.label}</div>
                           <div className="flex justify-center">
-                            <select 
+                            <select
                               className="h-8 text-xs border border-slate-200 rounded-lg px-2.5 bg-white text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 w-24 shadow-sm transition-all"
                               value={rowObj.type}
                               onChange={e => setBillBreakup(prev => ({
@@ -3863,8 +3861,8 @@ export function ClientMasterERP() {
                             </select>
                           </div>
                           <div>
-                            <input 
-                              type="number" 
+                            <input
+                              type="number"
                               className="h-8 text-xs border border-slate-200 rounded-lg px-3 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 text-right w-full shadow-sm transition-all"
                               value={rowObj.value}
                               onChange={e => setBillBreakup(prev => ({
@@ -3900,9 +3898,9 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-[1.5fr_1fr_1fr] gap-3 items-center py-2 border-b border-slate-100 font-semibold">
                       <div className="flex items-center gap-1.5">
                         <span className="text-slate-650">EPF %</span>
-                        <input 
-                          type="number" 
-                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all" 
+                        <input
+                          type="number"
+                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all"
                           value={billBreakup.epfPct}
                           onChange={e => setBillBreakup(prev => ({ ...prev, epfPct: Number(e.target.value) }))}
                         />
@@ -3914,10 +3912,10 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-[1.5fr_1fr_1fr] gap-3 items-center py-2 border-b border-slate-100 font-semibold">
                       <div className="flex items-center gap-1.5">
                         <span className="text-slate-650">ESI %</span>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           step="0.01"
-                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all" 
+                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all"
                           value={billBreakup.esiPct}
                           onChange={e => setBillBreakup(prev => ({ ...prev, esiPct: Number(e.target.value) }))}
                         />
@@ -3929,9 +3927,9 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-[1.5fr_1fr_1fr] gap-3 items-center py-2 border-b border-slate-100 font-semibold">
                       <div className="flex items-center gap-1.5">
                         <span className="text-slate-650">Holi %</span>
-                        <input 
-                          type="number" 
-                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all" 
+                        <input
+                          type="number"
+                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all"
                           value={billBreakup.holidayPct}
                           onChange={e => setBillBreakup(prev => ({ ...prev, holidayPct: Number(e.target.value) }))}
                         />
@@ -3943,10 +3941,10 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-[1.5fr_1fr_1fr] gap-3 items-center py-2 border-b border-slate-100 font-semibold">
                       <div className="flex items-center gap-1.5">
                         <span className="text-slate-650">Bon %</span>
-                        <input 
-                          type="number" 
+                        <input
+                          type="number"
                           step="0.01"
-                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all" 
+                          className="w-14 h-7 text-center border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:border-purple-500 focus:ring-2 focus:ring-purple-500/10 outline-none shadow-sm transition-all"
                           value={billBreakup.bonusPct}
                           onChange={e => setBillBreakup(prev => ({ ...prev, bonusPct: Number(e.target.value) }))}
                         />
@@ -3960,18 +3958,18 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Service Charges %</label>
-                        <input 
-                          type="number" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                        <input
+                          type="number"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                           value={billBreakup.serviceChargesPct}
                           onChange={e => setBillBreakup(prev => ({ ...prev, serviceChargesPct: Number(e.target.value) }))}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Service Charge / Day</label>
-                        <input 
-                          type="number" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                        <input
+                          type="number"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                           value={billBreakup.serviceChargePerDay}
                           onChange={e => setBillBreakup(prev => ({ ...prev, serviceChargePerDay: Number(e.target.value) }))}
                         />
@@ -3981,18 +3979,18 @@ export function ClientMasterERP() {
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Relieving Charges %</label>
-                        <input 
-                          type="number" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                        <input
+                          type="number"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                           value={billBreakup.relievingChargesPct}
                           onChange={e => setBillBreakup(prev => ({ ...prev, relievingChargesPct: Number(e.target.value) }))}
                         />
                       </div>
                       <div className="flex flex-col gap-1.5">
                         <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">LWF Charge</label>
-                        <input 
-                          type="number" 
-                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full" 
+                        <input
+                          type="number"
+                          className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full"
                           value={billBreakup.lwfVal}
                           onChange={e => setBillBreakup(prev => ({ ...prev, lwfVal: Number(e.target.value) }))}
                         />
@@ -4001,8 +3999,8 @@ export function ClientMasterERP() {
 
                     <div className="flex gap-6 h-10 items-center pl-4 bg-white rounded-2xl border border-slate-200 shadow-inner">
                       <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-purple-500 rounded-lg border-slate-350"
                           checked={billBreakup.isHideAttendance}
                           onChange={e => setBillBreakup(prev => ({ ...prev, isHideAttendance: e.target.checked }))}
@@ -4010,8 +4008,8 @@ export function ClientMasterERP() {
                         Hide Attendance
                       </label>
                       <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 select-none">
-                        <input 
-                          type="checkbox" 
+                        <input
+                          type="checkbox"
                           className="w-4.5 h-4.5 accent-purple-500 rounded-lg border-slate-350"
                           checked={billBreakup.isHideRate}
                           onChange={e => setBillBreakup(prev => ({ ...prev, isHideRate: e.target.checked }))}
@@ -4022,9 +4020,9 @@ export function ClientMasterERP() {
 
                     <div className="flex flex-col gap-1.5">
                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Upload Agreement Document</label>
-                      <input 
-                        type="file" 
-                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full py-2" 
+                      <input
+                        type="file"
+                        className="h-10 text-xs bg-white border border-slate-200 rounded-xl px-3.5 text-slate-700 focus:outline-none focus:border-purple-500 focus:ring-4 focus:ring-purple-500/10 transition-all shadow-sm w-full py-2"
                         onChange={e => setBillBreakup(prev => ({ ...prev, document: e.target.files?.[0]?.name || '' }))}
                       />
                       {billBreakup.document && (
